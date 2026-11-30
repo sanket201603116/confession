@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Somewhere Between Hello and I Love You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500&display=swap">
+<style>
+:root{--ink:#05060f;--mid:#0b1233;--rose:#e0b0b3;--gold:#c9976f;--cream:#f6ecdc;--dim:#b9b3c4;
+--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--hand:"Caveat","Segoe Script","Bradley Hand",cursive;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);height:auto}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:linear-gradient(180deg,var(--mid),var(--ink) 60%,var(--mid));background-color:var(--ink);color:var(--cream);font-family:var(--serif);font-size:1.25rem;line-height:1.65;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header{position:relative;z-index:1}
+section{min-height:100vh;padding:12vh 1.4rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.wrap{width:100%;max-width:60rem}
+h1,h2{font-weight:400;letter-spacing:.01em;line-height:1.1;margin:0 0 1rem}
+h1{font-size:clamp(2.6rem,9vw,5.6rem);font-style:italic;text-shadow:0 0 40px rgba(224,176,179,.35)}
+h2{font-size:clamp(2rem,6vw,3.2rem)}
+.sub{color:var(--rose);font-size:1.4rem;font-style:italic;margin:0 0 2.4rem}
+.hand{font-family:var(--hand);font-size:1.6rem;color:var(--rose);line-height:1.3}
+.glow{font:inherit;font-size:1.25rem;color:var(--cream);background:rgba(224,176,179,.12);border:1px solid var(--rose);border-radius:999px;padding:.8rem 2.2rem;cursor:pointer;box-shadow:0 0 28px rgba(224,176,179,.35);transition:box-shadow .3s,background .3s,transform .3s}
+.glow:hover{background:rgba(224,176,179,.25);box-shadow:0 0 50px rgba(224,176,179,.6);transform:translateY(-2px)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#story{display:none}#story.on{display:block}
+.blur{position:absolute;width:40vmax;height:40vmax;border-radius:50%;filter:blur(90px);opacity:.22;pointer-events:none;z-index:-1}
+/* hero intro motion */
+.hero>*{animation:rise 1.6s both}.hero>*:nth-child(2){animation-delay:.5s}.hero>*:nth-child(3){animation-delay:1s}
+@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.rv{opacity:0;transform:translateY(20px);transition:opacity 1s,transform 1s}.rv.in{opacity:1;transform:none}
+/* polaroid */
+.pol{background:#faf3e6;color:#2a2230;padding:.8rem .8rem 1rem;width:min(100%,19rem);box-shadow:0 18px 40px rgba(0,0,0,.55);transform:rotate(var(--r,-3deg));margin:0 auto}
+.pol .ph{aspect-ratio:1;background:#241d3a;overflow:hidden;display:grid;place-items:center}
+.pol img{width:100%;height:100%;object-fit:cover;display:block}
+.pol figcaption{font-family:var(--hand);font-size:1.5rem;padding-top:.5rem;line-height:1.2}
+.fb{width:100%;height:100%;display:grid;place-items:center;padding:1rem;color:var(--rose);font-family:var(--hand);font-size:1.4rem;background:radial-gradient(circle at 30% 20%,#3a2c55,#161233)}
+.empty .ph{background:transparent;border:2px dashed #b9a9a0}
+.empty .fb{background:none;color:#9a8a8f}
+/* meet */
+.meet{display:grid;gap:2.4rem;align-items:center;text-align:left}
+.meet dl{margin:0}.meet dt{font-family:var(--hand);color:var(--gold);font-size:1.5rem;line-height:1.2;margin-top:1rem}.meet dd{margin:0}
+@media(min-width:760px){.meet{grid-template-columns:1fr 1.3fr}}
+/* timeline */
+.tl{position:relative;display:grid;gap:2.6rem;padding-left:2rem;text-align:left}
+.tl::before{content:"";position:absolute;left:.45rem;top:0;bottom:0;width:2px;background:linear-gradient(var(--rose),var(--gold),transparent)}
+.card{position:relative;background:rgba(246,236,220,.06);border:1px solid rgba(224,176,179,.25);border-radius:6px;padding:1.2rem;backdrop-filter:blur(6px)}
+.card::before{content:"";position:absolute;left:-1.9rem;top:1.6rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--rose);box-shadow:0 0 14px var(--rose)}
+.card time{color:var(--gold);font-style:italic}.card h3{font-weight:400;font-size:1.8rem;margin:.1rem 0 .8rem}
+.card .pol{width:min(100%,15rem);margin:0 0 1rem}
+.card p{margin:.3rem 0}
+@media(min-width:900px){.tl{padding:0;grid-template-columns:1fr 1fr;column-gap:4rem}.tl::before{left:50%}.card:nth-child(odd){margin-top:0}.card:nth-child(even){margin-top:4rem}
+.card:nth-child(odd)::before{left:auto;right:-2.5rem}.card:nth-child(even)::before{left:-2.5rem}}
+.mt .card{text-align:left}.mt .card::before{display:none}.mt time{font-size:1.4rem}
+/* grids */
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.flip{perspective:900px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;min-height:12rem}
+.flip i{display:block;position:relative;height:100%;min-height:12rem;transform-style:preserve-3d;transition:transform .8s}
+.flip[aria-pressed=true] i{transform:rotateY(180deg)}
+.flip b,.flip em{position:absolute;inset:0;backface-visibility:hidden;display:grid;place-items:center;padding:1.2rem;border-radius:6px;font-style:normal;font-weight:400}
+.flip b{background:linear-gradient(145deg,rgba(224,176,179,.18),rgba(201,151,111,.08));border:1px solid rgba(224,176,179,.4);font-size:1.7rem}
+.flip em{transform:rotateY(180deg);background:#1a1438;border:1px solid var(--gold);font-family:var(--hand);font-size:1.5rem;line-height:1.3;color:var(--cream);overflow:auto}
+.env{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:center}
+.env .body{position:relative;height:9rem;background:linear-gradient(160deg,#e9cfc6,#caa49c);border-radius:4px;box-shadow:0 10px 26px rgba(0,0,0,.5);overflow:hidden;display:grid;place-items:center;color:#4a3340}
+.env .flap{position:absolute;top:0;left:0;right:0;height:55%;background:#d9b3ab;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s}
+.env .seal{position:relative;z-index:1;width:2.2rem;height:2.2rem;border-radius:50%;background:#a5495a;box-shadow:0 2px 8px rgba(0,0,0,.4);margin-top:1rem;transition:opacity .4s}
+.env[aria-expanded=true] .flap{transform:rotateX(180deg)}.env[aria-expanded=true] .seal{opacity:0}
+.env .lbl{display:block;margin-top:.5rem;color:var(--rose);font-style:italic}
+.note{max-height:0;overflow:hidden;opacity:0;transition:opacity 1.2s .2s,max-height .6s;font-family:var(--hand);font-size:1.5rem;line-height:1.3;text-align:left;background:#faf3e6;color:#2a2230;border-radius:4px}
+.note p{margin:0;padding:1rem}
+.env[aria-expanded=true]+.note{max-height:60rem;opacity:1;margin-top:.6rem}
+/* music */
+.music{max-width:30rem;margin:0 auto;padding:2rem;border:1px solid rgba(224,176,179,.3);border-radius:8px;background:rgba(246,236,220,.05)}
+.disc{width:8rem;height:8rem;border-radius:50%;margin:0 auto 1.2rem;background:radial-gradient(circle,var(--ink) 12%,var(--gold) 14%,#2b1f3d 16%,#120d26 70%,#2b1f3d);box-shadow:0 0 40px rgba(201,151,111,.3);animation:spin 8s linear infinite;animation-play-state:paused}
+.playing .disc{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.small{color:var(--dim);font-size:1rem;margin-top:.8rem}
+/* letter */
+body{padding-bottom:3.6rem}
+.clock{font-size:clamp(3.2rem,14vw,6.5rem);color:var(--gold);text-shadow:0 0 34px rgba(201,151,111,.65);letter-spacing:.08em;margin:.4rem 0 1rem}
+.poem{font-size:clamp(1.25rem,3.4vw,1.6rem);font-style:italic;line-height:1.9;max-width:34rem;margin:0 auto}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:6;text-align:center;padding:.5rem 1rem calc(.5rem + env(safe-area-inset-bottom,0px));background:rgba(5,6,15,.85);backdrop-filter:blur(8px);border-top:1px solid rgba(224,176,179,.25);font-family:var(--hand);font-size:1.3rem;color:var(--rose)}
+.letter{max-width:38rem;text-align:left}
+.letter p{margin:0 0 1.6rem;font-size:clamp(1.3rem,3.4vw,1.7rem);opacity:.12;filter:blur(3px);transition:opacity 1.6s,filter 1.6s}
+.letter p.in{opacity:1;filter:none}
+/* final */
+.fin{max-width:38rem}
+.conf{display:none;text-align:left;margin-top:2rem}.conf.on{display:block}
+.conf p{margin:0 0 1.3rem;white-space:pre-line;font-size:clamp(1.25rem,3.4vw,1.55rem);opacity:0;animation:rise 1.4s forwards;animation-delay:calc(var(--i)*1.1s)}
+.conf .q{font-size:2rem;font-style:italic;color:var(--rose)}
+.btns{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:2rem;opacity:0;animation:rise 1s forwards;animation-delay:var(--d)}
+.reply{margin-top:2rem;font-size:1.7rem;font-style:italic;color:var(--rose);display:none}.reply.on{display:block;animation:rise 1.6s both}
+.heart{position:fixed;bottom:-2rem;z-index:5;pointer-events:none;animation:up var(--t) ease-in forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(var(--rot));opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
+.card[role=button]{cursor:pointer;transition:border-color .3s}.card[role=button]:hover,.card[role=button]:focus-visible{border-color:var(--gold);outline:none}
+.tap{color:var(--dim);font-size:.95rem}
+dialog{background:#12102b;color:var(--cream);border:1px solid var(--gold);border-radius:8px;width:min(32rem,92vw);max-height:88vh;padding:1.4rem;box-shadow:0 0 60px rgba(201,151,111,.25);text-align:left}dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog h3{font-weight:400;font-size:1.9rem;margin:.1rem 0 .6rem}dialog time{color:var(--gold);font-style:italic}
+.glow.dx{float:right;padding:.3rem 1.1rem;font-size:1rem}
+.rem .flip b,.rem .flip em{font-size:1.35rem}
+.jar{grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}.jar .flip,.jar .flip i{min-height:9rem}.jar .flip b{font-size:1.5rem}.jar .flip em{font-size:1.3rem}
+.prog{width:100%;max-width:18rem;margin:1.2rem auto 0;display:block;accent-color:#e0b0b3}
+.poem p{margin:0 0 1.4rem;white-space:pre-line;opacity:0;animation:rise 1.6s forwards;animation-delay:calc(var(--i)*1.4s)}.poem .q{font-size:1.9rem;color:var(--rose);font-style:normal}
+.fclose{margin-top:2.4rem}.fclose p{margin:0 0 .8rem;font-size:1.3rem}
+.letter h2{text-align:center;margin-bottom:2rem}
+.progress-bar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--rose));box-shadow:0 0 10px var(--rose);z-index:20}
+.chat-thread{display:flex;flex-direction:column;gap:.5rem;margin:.9rem 0;font-family:system-ui,-apple-system,sans-serif;text-align:left}
+.bubble{max-width:86%;padding:.55rem .8rem;border-radius:14px;font-size:.9rem;line-height:1.45;border:1px solid rgba(255,255,255,.08);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.bubble.her{align-self:flex-start;background:rgba(246,236,220,.09);border-bottom-left-radius:3px}
+.bubble.me{align-self:flex-end;background:rgba(224,176,179,.18);border-bottom-right-radius:3px}
+.bubble .sender{display:block;font-size:.68rem;color:var(--gold);margin-bottom:.1rem}
+.bubble .meta{display:block;text-align:right;font-size:.65rem;color:var(--dim);margin-top:.2rem}
+.stats{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin-top:2rem}
+.stat{background:rgba(246,236,220,.05);border:1px solid rgba(201,151,111,.28);border-radius:10px;padding:1.2rem 1rem}
+.stat b{display:block;font-weight:400;font-size:2.1rem;color:var(--gold);line-height:1.1}.stat span{font-family:system-ui,sans-serif;font-size:.82rem;color:var(--dim)}
+.meet.no-photo{grid-template-columns:1fr;max-width:44rem;margin:0 auto}
+.reply .glow{margin-top:1.2rem;font-style:normal;text-decoration:none;display:inline-block}
+.glow.hop,.glow.hop:hover{position:relative;z-index:30;background:linear-gradient(135deg,#f3d4d1,#d9a47c)!important;color:#1a1020;font-weight:600;border-color:#fff3e6;box-shadow:0 6px 22px rgba(0,0,0,.65),0 0 0 3px rgba(5,6,15,.9)}
+.note p{white-space:pre-line}.letter p{white-space:pre-line}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="pbar" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<dialog id="dlg" aria-labelledby="dt"><button class="glow dx" id="dx" aria-label="Close memory">Close</button><div id="dbody"></div></dialog>
+<footer class="foot">made with ❤️ by your Ahooo</footer>
+
+<script>
+/* ===== EDIT YOUR STORY HERE ===== */
+const STORY = {
+  wishList: [
+    { label: "First on my wish list", msg: "Sitting with you on the kitchen counter, just talking.\n\nतुझ्यासोबत किचनच्या ओट्यावर बसून गप्पा मारणं" },
+    { label: "Be clingy with me", msg: "Be clingy with me. I want you close. Text me when you miss me, even if it’s every five minutes. Call me just to breathe on the line. Send me the selfies you almost delete. Tell me about your day, the little things, the nothing things. I want to know it all. Let me feel you in the quiet moments too. I don’t get tired of you. I love the way you stay close." },
+    { label: "Real sleep", msg: "I want to sleep with you.\n\nNot in the way people usually mean. I mean real sleep.\nUnder the same blanket. In the same bed.\nMy head on your chest, your arm around me.\nThe room a little cold, so we have to stay close.\nNo words. Just quiet breathing, and the kind of peace that only comes when you’re near." }
+  ],
+  aboutMe: [
+    "Not handsome, not perfect, not smart, not cute and not rich, but I can give you a lifetime of loyalty.",
+    "You once told me otherwise: “Ofcourse I mean you are handsome.” I’m still smiling about that.",
+    "They say swans only ever love one swan. If that swan dies, they never take another. They stay lonely, and some even die of a broken heart. That’s why swans are the animal symbol of love.",
+    "I’d like to be loyal like that.",
+    "I’ll be honest: I get jealous, and it isn’t quiet inside me. When you’re talking to someone else and I’m nothing to you yet, I stare and pray it goes nowhere. And that short top you wore? I couldn’t decide whether to stare or to be jealous of every other pair of eyes that got to look. You looked so beautiful that my heart got fierce about it. I want to be the one standing closest to you, every single time.",
+    "That’s my jealousy, and it’s mine to carry, not yours to fix. You wear whatever makes you happy. I’ll just be the guy looking at you like he can’t believe you’re his."
+  ],
+  noReason: [
+    "I couldn’t tell why, and that’s when I knew you were the one.",
+    "I never really had a reason to fall for you.",
+    "You didn’t have to be perfect. You didn’t have to try so hard. You didn’t even have to do anything extraordinary.",
+    "It was just you. In the little things, in the random conversations, in the comfort of your presence.",
+    "And I think that’s what got me. I kept looking for a reason, something I could point at and say, “This is why I love you.” But there was nothing.",
+    "Just a heart that felt a little more at home whenever it found its way to you. And maybe that’s when I knew…",
+    "I wasn’t falling for something you did.\nI was falling for you. Just you.",
+    "And God, I think I was deeper in love than I ever realised."
+  ],
+  herName: "Akanksha",
+  myName: "Sanket",
+  // Optional: your number with country code (e.g. "919876543210") so her answer opens in your WhatsApp. Leave "" to let her pick the contact.
+  whatsappNumber: "919403384945",
+  title: "Somewhere Between Hello and I Love You",
+  subtitle: "A little story about you and me.",
+  openingChat: [
+    { from: "her", text: "Hey Hii, Akanksha here", time: "27 Sep 2026" },
+    { from: "me", text: "Hello", time: "27 Sep 2026" }
+  ],
+  chatStats: [
+    { num: "27 Sep", label: "The day your first message arrived" },
+    { num: "5:01 PM", label: "“Mi aliye” — the text that told me you’d arrived" },
+    { num: "“Pochle”", label: "My favorite message at the end of every evening" },
+    { num: "11:11", label: "The wish I made on 11 November" }
+  ],
+  meet: {
+    photo: "", // e.g. "photos/we-met.jpg" or a full image URL
+    date: "Monday, 28 September 2026",
+    place: "Coffee and More, near the Phase 2 food court",
+    chat: [
+      { from: "her", text: "Mi aliye", time: "28 Sep, 5:01 PM" },
+      { from: "her", text: "Yes I feel it’s possible", time: "28 Sep, night" }
+    ],
+    firstImpression: "[What you thought when you first saw her]",
+    happened: "We’d planned to meet at 5. At 5:01 you wrote “Mi aliye” — I’m here — and a few minutes later we were standing right across from each other. That night we had our first long, honest talk, and you told me “Yes I feel it’s possible.”",
+    noticed: "[The first thing I noticed about you]",
+    why: "That night you told me “Yes I feel it’s possible,” and I haven’t stopped smiling since.",
+    caption: "I didn’t know it then, but this was the beginning of something special."
+  },
+  meetDates: [
+    { date: "Mon, 28 Sep", note: "Coffee and More, 5 PM. The first time, and I’ve been grateful ever since. I got you a cold coffee." },
+    { date: "Wed, 30 Sep", note: "Coffee and More again. You paid the bill and told me you wanted to meet once from your side. I got you a cold coffee." },
+    { date: "Mon, 5 Oct", note: "A morning at Coffee and More, then McDonald’s, and a walk near TechM Phase 2. I got you a cold coffee." },
+    { date: "Wed, 7 Oct", note: "We met this day too. I got you a cold coffee." },
+    { date: "Thu, 8 Oct", note: "Boo and Bee cafe at 5:30. I got you a cold coffee, and we talked until we forgot the time." },
+    { date: "Mon, 12 Oct", note: "Boo and Bee cafe again, after work. I got you a cold coffee, and we were already making it a habit." },
+    { date: "Sun, 18 Oct", note: "You met my family. You said, “Chaan vatla mala bhetun.” I’ve never forgotten how that felt. I got you a cold coffee." },
+    { date: "Mon, 19 Oct", note: "We met again the very next day. I got you a cold coffee." },
+    { date: "Thu, 22 Oct", note: "You wrote “Nighale,” and five minutes later you were there. I got you a cold coffee." },
+    { date: "Fri, 23 Oct", note: "Another evening together, and another “Pohochlis??” from me once you left. I got you a cold coffee." },
+    { date: "Mon, 26 Oct", note: "Outside Boo and Bee cafe near Happiness Street. I got you a cold coffee, and it was the day you told me you had feelings for me." },
+    { date: "Tue, 27 Oct", note: "You waited for me because you were in the mood for chaat. I got you a cold coffee." },
+    { date: "Wed, 28 Oct", note: "Frulato. I left early to get to you, and asked “Pohochlas??” the minute you were gone." },
+    { date: "Wed, 4 Nov", note: "Near Enrise by Sayaji. You first said Highstreet, then changed the place at the last moment, and you were already waiting for me. I got you a cold coffee." },
+    { date: "Mon, 9 Nov", note: "Your first day at your new job. We met at McDonald’s, took our first couple photo, and shared our first ice cream." },
+    { date: "Mon, 30 Nov", note: "I came straight to you after 24 hours of travel and my exam. You were so touchy, and I loved it. We both wanted more time, but I had nothing left after no sleep. I’m already planning the next one." }
+  ],
+  memories: [
+    { date: "27 Sep 2026", title: "Hey Hii, Akanksha here", photo: "", chat: [{ from: "her", text: "Hey Hii, Akanksha here", time: "27 Sep" }], text: "Your very first message to me, with your number. I asked about office days, and you said you had three days left of twelve. I was already trying to find a time to see you.", caption: "Our first hello." },
+    { date: "28 Sep 2026", title: "“Yes, I feel it’s possible”", photo: "", chat: [{ from: "her", text: "Yes I feel it’s possible", time: "28 Sep" }], text: "That night I asked you straight out if this could be something. You gave me hint after hint, then said it plainly. You told me it was your first time and your hands were shaking while you typed.", caption: "Flattered is an understatement." },
+    { date: "30 Sep 2026", title: "Your turn to meet me", photo: "", text: "You paid the bill, and told me you’d come to meet me from your side. You said you needed honesty, care and understanding. I told you that was my default.", caption: "I wanted to be exactly that." },
+    { date: "9 Oct 2026", title: "“Mala tu avadlai”", photo: "", chat: [{ from: "her", text: "Mala tu avadlai", time: "9 Oct" }, { from: "her", text: "Simple as that.", time: "9 Oct" }], text: "You made me ask until I got it. “You know I like you. Simple as that.” I said I liked you too, and I think that was the day we both stopped pretending.", caption: "The first time you said it." },
+    { date: "18 Oct 2026", title: "You met my family", photo: "", chat: [{ from: "her", text: "Chaan vatla mala bhetun", time: "18 Oct" }], text: "You said they were a cool family and that you liked all of them. I’d been hoping you would, more than I let on.", caption: "I liked watching you with them." },
+    { date: "26 Oct 2026", title: "“So yes, I have feelings for u”", photo: "", chat: [{ from: "her", text: "So yes, I have feelings for u", time: "26 Oct" }], text: "I asked if it was liking or more. You said it’s the process of falling in love, and that you start liking me more each time we meet. I said I wouldn’t be thinking this much if it didn’t mean something.", caption: "The longest, funniest conversation of my life." },
+    { date: "9 Nov 2026", title: "Our first couple photo", photo: "", location: "McDonald’s", text: "It was your first day at your new job, and we met at McDonald’s. That’s where we took our first couple photo and shared our first ice cream.", caption: "The first of many." },
+    { date: "26 Nov 2026", title: "“I do love u”", photo: "", chat: [{ from: "her", text: "I like u", time: "26 Nov" }, { from: "her", text: "Love as well but I wont say it until u confess it na", time: "26 Nov" }, { from: "her", text: "I doooo love u naaaaa", time: "26 Nov" }], text: "You said you’d wait for me to confess first. I said the moment you stop playing safe, I’ll confess. You promised you would too.", caption: "That promise is why this website exists." },
+    { date: "27 Nov 2026", title: "“Yes My Forever”", photo: "", chat: [{ from: "her", text: "Yes My Forever🤭🥰", time: "27 Nov" }], text: "I asked if you loved me, and you teased me for making you say it first. That night you wrote “Yes My Forever.”", caption: "I read it more than once." },
+    { date: "28 Nov 2026", title: "“I am all urs, u r all mine”", photo: "", chat: [{ from: "her", text: "I am all urs", time: "28 Nov" }, { from: "her", text: "U r all mine", time: "28 Nov" }, { from: "her", text: "I cant wait to spend rest of my life with you okkkk", time: "28 Nov" }], text: "I was boarding my flight and asking you for a straight yes or no. You asked if we really needed to think about it, if we’re committed to each other for life. Then you told me you were all mine and I was all yours.", caption: "I boarded that flight smiling." },
+    { date: "21 Nov 2026", title: "“I am already in love”", photo: "", chat: [{ from: "her", text: "Ha I am already in love", time: "21 Nov" }], text: "I was far away when you told me. You said you were missing me too, and that you didn’t want to start it because you were already in love.", caption: "I read that more times than I’ll admit." },
+    { date: "30 Sep 2026", title: "The first time we laughed together", photo: "", quote: "Kharach bad joke hota.", text: "My technical joke on 30 Sep landed badly, and you told me so. By 3 Oct you were laughing and telling me “Hasu nkoo yaar” — don’t laugh — and I couldn’t stop.", caption: "" },
+    { date: "26 Oct 2026", title: "A moment I realized I missed you", photo: "", text: "You hadn’t replied, so I called. It was a small thing, but I think that was the moment I realized how much I missed hearing from you.", caption: "" },
+    { date: "30 Oct – 1 Nov 2026", title: "A moment you made me feel special", photo: "", text: "You told me you had never said it clearly to your parents, but they had worked out that you like me anyway. A couple of days later you said, “I like to travel and I want to travel with u.” I felt chosen.", caption: "" },
+    { date: "5 Oct 2026", title: "A memory I wish I could relive", photo: "", location: "Coffee and More, McDonald’s, a walk near TechM Phase 2", text: "Coffee and More in the morning, McDonald’s, then a walk near TechM Phase 2. A whole day with you and no rush for it to end.", caption: "" }
+  ],
+  littleThings: [
+    { title: "Your smile", msg: "You once asked how to stop smiling and blushing. Please don’t. I think about that smile more than you know." },
+    { title: "Your laugh", msg: "When something is too funny you say “hasu ki radu” — should I laugh or cry. I love that you can’t pick one." },
+    { title: "Your little habits", msg: "The way you write “Sanketttt” with too many t’s, and “Sankii” when you’re being sweet. I read every one in your voice." },
+    { title: "The way you talk about things you love", msg: "Kerala, the elephants in Thekkady, the little things you want to see someday. You light up, and I could listen for hours." },
+    { title: "Your kindness", msg: "You said you didn’t want me to pay again, and you always think about everyone else first. You care without making a show of it." },
+    { title: "The way you make ordinary days feel special", msg: "Every time we parted I asked “Pohochlas?” and waited for your “Pochle.” It was my way of walking you home." },
+    { title: "Your favorite expressions", msg: "“A re,” “Yaar,” “Gppp.” I’d recognize your voice from those alone." },
+    { title: "Your favorite things", msg: "Pani puri (“jaaam avadte”), garba in Navratri, sky blue, Maggi, veg biryani, momos. And Kerala and elephants are on my list already." },
+    { title: "How you react when you’re excited", msg: "“Oo godd.” “Yaaaa.” “Yessssss.” And stretched-out words like “Sankiiiiii.” When you’re excited, I can hear it." },
+    { title: "Your personality", msg: "You’re straightforward and you give people space. You overthink a little, you’re quiet with new people, and once you’re comfortable you open up. I love all of it." },
+    { title: "Something you do without realizing", msg: "You stretch my name out — “Sankiiiiii” — and you end the night with “Pochle.” I don’t think you notice. I do." }
+  ],
+  envelopes: [
+    { label: "Why I wrote that long message", msg: "I wanted to say it all before we went any further, my fears, my family, what I was asking for. I said take your time. You did, and I’m glad." },
+    { label: "What scared me", msg: "I was afraid of getting this wrong. I asked so many questions because I wanted it right for both of us, not because I doubted you." },
+    { label: "What I promised", msg: "I told you nobody would be more caring or understanding. It wasn’t a pitch. It was a promise." },
+    { label: "What I felt on 9 October", msg: "You said “Mala tu avadlai” and I tried to act calm. I wasn’t." },
+    { label: "What I felt on 26 October", msg: "You said you were starting to fall. I said I wouldn’t think this much if it didn’t mean something. The rest was the part I was too nervous to say." },
+    { label: "What I hope for", msg: "That we turn every “Pohochlas?” and “Pochle” into a lifetime of coming home to each other." }
+  ],
+  song: { title: "[Song title]", artist: "[Artist name]", src: "", // optional audio file or URL (.mp3)
+    why: "[Why this song reminds me of you.]" },
+  defaultCaption: "I didn’t know it then, but this moment would become one of my favorite memories.",
+  wish: {
+    intro: "They say that when the clock strikes 11:11, you should close your eyes and make a wish. I made mine on the 11th of November.",
+    btn: "Make a wish with me",
+    stanzas: [
+      "They say when the clock strikes 11:11,\nClose your eyes, make a wish,\nAnd let the universe decide\nWhat your heart deserves to cherish.",
+      "So today, on the 11th of November,\nI found myself thinking of you,\nAnd how every wish I’ve ever made\nSomehow feels like it led me to you.",
+      "Maybe the stars were listening,\nMaybe the universe knew,\nThat behind every little wish of mine,\nThere was always a little piece of you.",
+      "I never wished for diamonds,\nOr a life painted gold,\nI wished for someone who’d make my heart\nFeel a little less alone.",
+      "And then you came into my life,\nLike a wish I didn’t know how to say,\nA beautiful little answer\nTo all the prayers I whispered away.",
+      "So if someone asks me what I wished for\nWhen the clock showed 11:11,\nI’ll smile and say, ‘I wished for you’ —\nBecause somehow, you feel like heaven.",
+      "And today, on this eleventh day of November,\nI just wanted you to know,\nThat if 11:11 is a gift from the universe,\nThen you’re the most beautiful gift\nIt ever chose to give my soul."
+    ],
+    closing: "Some wishes come true quietly. Mine came in the form of you."
+  },
+  remember: [
+    { title: "You probably forgot what you said on 9 October…", date: "9 Oct 2026", text: "You said “Mala tu avadlai,” and when I asked what you meant, “Simple as that.” You made the biggest thing sound so easy, and I haven’t stopped smiling about it.", note: "I remember it word for word." },
+    { title: "You said you wouldn’t leave me in heaven either.", date: "28 Nov 2026", text: "I sent you a reel about only 60 years together, and you wrote, “Only 60 years? I am not leaving you in heaven as well.”", note: "That’s the kind of forever I want." },
+    { title: "I still remember the way you laughed.", date: "3 Oct 2026", text: "You told me not to laugh — “Hasu nkoo yaar” — and then laughed right along with me. I remember it exactly.", note: "I remember the sound." },
+    { title: "A random conversation I never forgot.", date: "30 Sep 2026", text: "You told me about Kerala and the elephants in Thekkady, and how badly you wanted to play with them. You lit up. I could have listened all night.", note: "Little things like this stay with me." },
+    { title: "Something small you did that meant a lot to me.", date: "30 Sep 2026", text: "You paid the bill and said you didn’t want me to pay again. It was small, but I noticed.", note: "It said a lot about you." },
+    { title: "A moment I wish I could experience one more time.", date: "5 Oct 2026", text: "Coffee and More, McDonald’s, and a walk near TechM Phase 2. I wish I could live that day again.", note: "A whole day with you." }
+  ],
+  noticeIntro: "I don’t know if anyone has ever told you this, but I notice the little things about you. And somehow, those little things have become some of my favorite things in the world.",
+  oneThing: [
+    "If I could give you one thing, it wouldn’t be flowers or a thousand beautiful words.",
+    "It would be the ability to see yourself through my eyes, even for a moment.",
+    "Because maybe then you’d understand why I smile when I see your name, why little conversations with you stay with me, and why someone as ordinary as me feels so lucky to know someone like you."
+  ],
+  reasons: [
+    "Because talking to you never feels like a waste of time.",
+    "Because your happiness matters to me.",
+    "Because I remember things you tell me.",
+    "Because you make ordinary days feel a little more special.",
+    "Because I like the person I am when I’m around you.",
+    "Because your smile can change the mood of my entire day.",
+    "Because I enjoy even the simplest conversations with you.",
+    "Because you have a beautiful way of being yourself.",
+    "Because little moments with you stay in my mind.",
+    "Because I admire more about you than I can put into words.",
+    "Because somewhere along the way, you became my 11:11 wish."
+  ],
+  voice: { heading: "Listen to something I wrote for you.", audioTitle: "[My 11:11 poem, read aloud]", caption: "[A short note about this recording.]", src: "", // optional audio file or URL
+    empty: "Add a recording in STORY.voice.src and the player will come to life." },
+  openWhen: [
+    { label: "Open when you’re sad.", msg: "I wish I could be there right now. You don’t have to be okay. Tell me what’s going on, or just let me sit quietly with you. Either way, I’m on your side." },
+    { label: "Open when you miss me.", msg: "Then know I miss you too. I’m only a message away. Send a “Pohochlas?” my way and I’ll answer." },
+    { label: "Open when you need a smile.", msg: "Remember when you asked me how to stop smiling and blushing? Don’t stop. Now smile back at me." },
+    { label: "Open when you want to know why I like you.", msg: "Because talking to you never feels like a waste of time, and your happiness matters to me. Read the 11 reasons again." },
+    { label: "Open when you need a little reminder that you’re special.", msg: "You are. To me, and to everyone who’s lucky enough to know you. That doesn’t change on your hardest day." }
+  ],
+  futureClosing: ["These are memories we haven’t made yet.", "Places we haven’t visited.", "Conversations we haven’t had.", "Photos we haven’t taken.", "And a thousand little moments I hope we get to share."],
+  future: [
+    { caption: "Our first official date", photo: "" },
+    { caption: "A place we want to visit", photo: "" },
+    { caption: "A long drive when it isn’t raining", photo: "" },
+    { caption: "A photo we haven’t taken yet", photo: "" },
+    { caption: "A memory waiting to happen", photo: "" }
+  ],
+  letter: [
+    "It started with a message on 27 September: “Hey Hii, Akanksha here.”",
+    "I’ve been trying to find the right words to tell you something for a while now.",
+    "Every time I try, I feel like I end up saying less than I actually mean.",
+    "So I decided to create something that holds a little piece of every moment that brought me here.",
+    "You have become someone incredibly special to me.",
+    "Somewhere between our conversations, our laughter, and all those little moments, I realized that my feelings for you had become something more.",
+    "I wanted you to know that."
+  ],
+  confession: [
+    "Every memory on this website means something to me.",
+    "But the truth is, I didn’t make this website just to remember the moments we’ve shared.",
+    "I made it because somewhere along the way, you became someone I don’t want to just remember.",
+    "I want to make more memories with you.",
+    "More conversations.\nMore laughter.\nMore random moments.\nMore days that become memories I never want to forget.",
+    "And I think it’s finally time I tell you what I’ve been feeling.",
+    "I love you.",
+    "You said you’d wait for me to say it first. I’m done making you wait.",
+    "And if you’re willing to give me a chance, I’d love to make this story something more than just a collection of memories.",
+    "So, my 11:11 wish..."
+  ],
+  question: "Would you like to be my girl?",
+  yesMsg: "You just made the beginning of our next chapter my favorite memory.",
+  thinkMsg: "Take all the time you need. Whatever your answer, I’m grateful for every moment we’ve shared.",
+  yesWhatsAppText: "Would you be my Ahoo?? (Edit this babi if you want to🤭)",
+  thinkWhatsAppText: "I just read the whole website. Give me a little time, it meant so much to me ❤️"
+};
+/* ===== END OF EDITABLE SECTION ===== */
+</script>
+
+<header>
+<section class="hero" id="intro">
+<div class="blur" style="background:#d98fa0;top:10%;left:-10%"></div><div class="blur" style="background:#3a4fd0;bottom:0;right:-10%"></div>
+<h1 id="t1"></h1><p class="sub" id="t2"></p>
+<div id="heroChat" style="width:min(100%,26rem);margin:0 auto 2rem"></div>
+<button class="glow" id="begin">Begin our story</button>
+</section>
+</header>
+
+<main id="story">
+<section id="meet"><div class="wrap"><h2 class="rv">The day we met</h2><div class="meet rv" id="meetBox"></div><div class="stats rv" id="statsBox"></div></div></section>
+<section id="timeline"><div class="wrap"><h2 class="rv">Our memories</h2><div class="tl" id="tl"></div></div></section>
+<section id="times"><div class="wrap"><h2 class="rv">Every time we met</h2><div class="grid mt" id="mt"></div></div></section>
+<section id="remember"><div class="wrap"><h2 class="rv">You probably don’t remember this, but I do</h2><p class="sub rv">Tap a card.</p><div class="grid rem" id="rm"></div></div></section>
+<section id="little"><div class="wrap"><h2 class="rv">Things I notice about you</h2><p class="sub rv" id="nint"></p><div class="grid" id="lt"></div></div></section>
+<section id="onething"><div class="letter" id="one"></div></section>
+<section id="reasons"><div class="wrap"><h2 class="rv">The 11 reasons I like you</h2><p class="sub rv">Open them one by one.</p><div class="grid jar" id="jar"></div></div></section>
+<section id="never"><div class="wrap"><h2 class="rv">Things I never told you</h2><p class="sub rv">Open them one at a time.</p><div class="grid" id="ev"></div></div></section>
+<section id="wishlist"><div class="wrap"><h2 class="rv">My wish list</h2><p class="sub rv">Things I dream about with you.</p><div class="grid" id="wl"></div></div></section>
+<section id="aboutme"><div class="letter" id="ab"></div></section>
+<section id="song"><div class="wrap"><h2 class="rv">Our soundtrack</h2><div class="music rv" id="music"></div></div></section>
+<section id="voice"><div class="wrap"><h2 class="rv" id="vh"></h2><div class="music rv" id="vbox"></div></div></section>
+<section id="future"><div class="wrap"><h2 class="rv">Memories we haven’t made yet</h2><p class="sub rv">Our story is still being written.</p><div class="grid" id="fu"></div><div class="fclose rv" id="fc"></div></div></section>
+<section id="openwhen"><div class="wrap"><h2 class="rv">Open when…</h2><div class="grid" id="ow"></div></div></section>
+<section id="wish"><div class="wrap rv" id="wishBox"></div></section>
+<section id="noreason"><div class="letter" id="nr"></div></section>
+<section id="letter"><div class="letter" id="lett"></div></section>
+<section id="final"><div class="fin">
+<div id="pre"><p class="sub">You’ve reached the end of the memories.</p><button class="glow" id="last">There’s one last thing...</button></div>
+<div class="conf" id="conf" aria-live="polite"></div><div class="reply" id="reply" role="status" tabindex="-1"></div>
+</div></section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isPlaceholder = s => !s || /^\[.*\]$/.test(String(s).trim());
+function chatThread(msgs) {
+  if (!msgs || !msgs.length) return null;
+  const box = el("div", "chat-thread");
+  msgs.forEach(m => box.appendChild(el("div", "bubble " + (m.from === "me" ? "me" : "her"), `<span class="sender">${esc(m.from === "me" ? STORY.myName : STORY.herName)}</span>${esc(m.text)}<span class="meta">${esc(m.time || "")}</span>`)));
+  return box;
+}
+
+/* photo with graceful loading + fallback */
+function photo(src, alt, caption, cls, rot) {
+  const f = el("figure", "pol " + (cls || "")); f.style.setProperty("--r", (rot ?? -3) + "deg"); f.style.margin = "0 auto";
+  const ph = el("div", "ph"); const fb = () => { ph.innerHTML = '<div class="fb">Your photo goes here</div>'; };
+  if (src) { const i = new Image(); i.alt = alt; i.loading = "lazy"; i.decoding = "async"; i.onerror = fb; ph.appendChild(i); i.src = src; } else fb();
+  f.appendChild(ph); if (caption) f.appendChild(el("figcaption", "", esc(caption))); return f;
+}
+
+/* intro */
+$("t1").textContent = STORY.title; $("t2").textContent = STORY.subtitle; document.title = STORY.title;
+$("heroChat").appendChild(chatThread(STORY.openingChat));
+
+/* meet */
+const m = STORY.meet, mb = $("meetBox");
+if (m.photo) mb.appendChild(photo(m.photo, "Us on the day we met", m.caption)); else mb.classList.add("no-photo");
+const md = el("div"); const mc = chatThread(m.chat); if (mc) md.appendChild(mc);
+md.appendChild(el("dl", "", [["The date", m.date], ["The place", m.place], ["My first impression", m.firstImpression], ["What happened that day", m.happened], ["The first thing I noticed", m.noticed], ["Why it became special", m.why]].filter(([, v]) => !isPlaceholder(v)).map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")));
+mb.appendChild(md);
+STORY.chatStats.forEach(s => $("statsBox").appendChild(el("div", "stat", `<b>${esc(s.num)}</b><span>${esc(s.label)}</span>`)));
+
+/* timeline */
+const dlg = $("dlg");
+function openMem(x) {
+  const b = $("dbody"); b.innerHTML = `<time>${esc(x.date)}</time><h3 id="dt">${esc(x.title)}</h3>` + (x.location ? `<p class="small">${esc(x.location)}</p>` : "");
+  if (x.photo) b.appendChild(photo(x.photo, x.title, "", "", -2)); const ct = chatThread(x.chat); if (ct) b.appendChild(ct); b.appendChild(el("p", "", esc(x.text)));
+  if (x.quote) b.appendChild(el("p", "hand", "“" + esc(x.quote) + "”"));
+  b.appendChild(el("p", "hand", esc(x.caption || STORY.defaultCaption))); dlg.showModal();
+}
+$("dx").onclick = () => dlg.close(); dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+const MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+const dkey = s => { const m = String(s).match(/(\d+)\s+([A-Z][a-z]{2})/); return m ? MON[m[2]] * 100 + +m[1] : 9999; };
+STORY.memories.sort((a, b) => dkey(a.date) - dkey(b.date));
+STORY.memories.forEach((x, i) => {
+  const c = el("article", "card rv", `<time>${esc(x.date)}</time><h3>${esc(x.title)}</h3>`);
+  c.tabIndex = 0; c.setAttribute("role", "button"); c.setAttribute("aria-label", "Open memory: " + x.title);
+  if (x.photo) c.appendChild(photo(x.photo, x.title, "", "", i % 2 ? 2 : -2)); const ct = chatThread(x.chat); if (ct) c.appendChild(ct);
+  c.appendChild(el("p", "", esc(x.text))); c.appendChild(el("p", "hand", esc(x.caption || STORY.defaultCaption))); c.appendChild(el("p", "tap", "Tap to open"));
+  const go = () => openMem(x); c.onclick = go; c.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
+  $("tl").appendChild(c);
+});
+
+/* every time we met */
+STORY.meetDates.forEach(x => $("mt").appendChild(el("article", "card rv", `<time>${esc(x.date)}</time><p>${esc(x.note)}</p>`)));
+
+/* flip cards (remember, notice, reasons) */
+function flips(list, target, front, back) {
+  list.filter(x => typeof x === "string" ? !isPlaceholder(x) : !isPlaceholder(x.msg || x.text)).forEach((x, i) => {
+    const f = front(x, i), b = el("button", "flip rv", `<i><b>${esc(f)}</b><em><span>${back(x, i)}</span></em></i>`);
+    b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", f + ". Tap to reveal.");
+    b.onclick = () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "false"); $(target).appendChild(b);
+  });
+}
+flips(STORY.remember, "rm", x => x.title, x => `${esc(x.text)}<br><small class="hand">${esc(x.date)} · ${esc(x.note)}</small>`);
+$("nint").textContent = STORY.noticeIntro;
+flips(STORY.littleThings, "lt", x => x.title, x => esc(x.msg));
+$("one").appendChild(el("h2", "rv", "If I could give you one thing…"));
+STORY.oneThing.forEach(t => $("one").appendChild(el("p", "", esc(t))));
+flips(STORY.reasons, "jar", (x, i) => "Reason " + (i + 1), x => esc(x));
+
+/* envelopes + open-when letters */
+function envs(list, target) {
+  list.filter(x => !isPlaceholder(x.msg)).forEach((x, i) => {
+    const w = el("div", "rv"), b = el("button", "env", `<span class="body"><span class="flap"></span><span class="seal"></span></span><span class="lbl">${esc(x.label)}</span>`);
+    const n = el("div", "note", `<p>${esc(x.msg)}</p>`); n.id = target + i; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", n.id);
+    b.onclick = () => b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") === "false"); w.append(b, n); $(target).appendChild(w);
+  });
+}
+envs(STORY.envelopes, "ev"); envs(STORY.openWhen, "ow"); envs(STORY.wishList, "wl");
+function paras(t, head, arr) { if (head) $(t).appendChild(el("h2", "rv", esc(head))); arr.forEach(x => $(t).appendChild(el("p", "", esc(x)))); }
+paras("ab", "A little about me", STORY.aboutMe); paras("nr", "", STORY.noReason);
+
+/* audio player (soundtrack + voice note) */
+function player(box, c) {
+  box.innerHTML = `<div class="disc" aria-hidden="true"></div><h3 style="font-weight:400;font-size:1.8rem;margin:0">${esc(c.title)}</h3>` + (c.artist ? `<div style="color:var(--rose);font-style:italic">${esc(c.artist)}</div>` : "") + `<p class="hand" style="margin:1rem 0">${esc(c.why)}</p>`;
+  const btn = el("button", "glow", "Play"); btn.setAttribute("aria-pressed", "false");
+  const pr = el("input", "prog"); pr.type = "range"; pr.min = 0; pr.max = 100; pr.value = 0; pr.setAttribute("aria-label", "Audio progress"); box.append(btn, pr);
+  if (!c.src) { btn.disabled = true; pr.disabled = true; btn.style.opacity = ".5"; box.appendChild(el("p", "small", c.empty)); return; }
+  const a = new Audio(); a.preload = "none"; a.src = c.src;
+  const set = p => { btn.textContent = p ? "Pause" : "Play"; btn.setAttribute("aria-pressed", String(p)); box.classList.toggle("playing", p); };
+  a.ontimeupdate = () => { if (a.duration) pr.value = a.currentTime / a.duration * 100; };
+  pr.oninput = () => { if (a.duration) a.currentTime = pr.value / 100 * a.duration; };
+  a.onended = () => set(false); a.onerror = () => { btn.disabled = true; box.appendChild(el("p", "small", "This audio couldn’t be loaded.")); };
+  btn.onclick = () => { if (a.paused) a.play().then(() => set(true)).catch(() => {}); else { a.pause(); set(false); } };
+}
+player($("music"), { title: STORY.song.title, artist: STORY.song.artist, why: STORY.song.why, src: STORY.song.src, empty: "Add an audio file or link in STORY.song.src to enable playback." });
+$("vh").textContent = STORY.voice.heading;
+player($("vbox"), { title: STORY.voice.audioTitle, why: STORY.voice.caption, src: STORY.voice.src, empty: STORY.voice.empty });
+if (!STORY.song.src) $("song").style.display = "none";
+if (!STORY.voice.src) $("voice").style.display = "none";
+
+/* music */
+(function () {
+  const s = STORY.song, box = $("music");
+  box.innerHTML = `<div class="disc" aria-hidden="true"></div><h3 style="font-weight:400;font-size:1.8rem;margin:0">${esc(s.title)}</h3><div style="color:var(--rose);font-style:italic">${esc(s.artist)}</div><p class="hand" style="margin:1rem 0">${esc(s.why)}</p>`;
+  const btn = el("button", "glow", "Play"); btn.setAttribute("aria-pressed", "false"); box.appendChild(btn);
+  if (!s.src) { btn.disabled = true; btn.style.opacity = ".5"; box.appendChild(el("p", "small", "Add an audio file or link in STORY.song.src to enable playback.")); return; }
+  const a = new Audio(); a.preload = "none"; a.src = s.src;
+  a.onended = () => { btn.textContent = "Play"; btn.setAttribute("aria-pressed", "false"); box.classList.remove("playing"); };
+  a.onerror = () => { btn.disabled = true; box.appendChild(el("p", "small", "This song couldn’t be loaded.")); };
+  btn.onclick = () => { if (a.paused) { a.play().then(() => { btn.textContent = "Pause"; btn.setAttribute("aria-pressed", "true"); box.classList.add("playing"); }).catch(() => {}); } else { a.pause(); btn.textContent = "Play"; btn.setAttribute("aria-pressed", "false"); box.classList.remove("playing"); } };
+})();
+
+/* future */
+STORY.future.forEach((x, i) => { const p = photo(x.photo, "", x.caption, (x.photo ? "" : "empty ") + "rv", i % 2 ? 3 : -3); const f = p.querySelector(".fb"); if (f) f.textContent = "Not yet"; $("fu").appendChild(p); });
+STORY.futureClosing.forEach(t => $("fc").appendChild(el("p", "", esc(t))));
+
+/* 11:11 wish */
+const W = STORY.wish;
+$("wishBox").innerHTML = `<h2>My 11:11 Wish</h2><p class="hand">${esc(W.intro)}</p><div class="clock" aria-hidden="true">11:11</div><button class="glow" id="mk">${esc(W.btn)}</button><div class="poem" id="poem" aria-live="polite"></div>`;
+$("mk").onclick = () => {
+  $("mk").style.display = "none"; const p = $("poem"); let i = 0;
+  W.stanzas.forEach(s => { const e = el("p", "", esc(s)); e.style.setProperty("--i", i++); p.appendChild(e); });
+  const c = el("p", "q", esc(W.closing)); c.style.setProperty("--i", i + 1); p.appendChild(c);
+  p.firstChild.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+};
+
+/* letter */
+STORY.letter.forEach(t => $("lett").appendChild(el("p", "", esc(t))));
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .35 });
+function watch() { document.querySelectorAll(".rv,.letter p").forEach(e => io.observe(e)); }
+
+/* begin */
+$("begin").onclick = () => { $("story").classList.add("on"); watch(); $("meet").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); };
+
+/* confession */
+$("last").onclick = () => {
+  $("pre").style.display = "none"; const c = $("conf"); c.classList.add("on"); let i = 0;
+  STORY.confession.forEach(t => { const p = el("p", t.startsWith("I love you") ? "q" : "", esc(t)); p.style.setProperty("--i", i++); c.appendChild(p); });
+  const q = el("p", "q", esc(STORY.question)); q.style.setProperty("--i", i++); c.appendChild(q);
+  const bt = el("div", "btns"); bt.style.setProperty("--d", (i * 1.1) + "s");
+  const yes = el("button", "glow", "Yes ❤️"), think = el("button", "glow", "Let me think"); think.style.boxShadow = "none";
+  bt.append(yes, think); c.appendChild(bt);
+  const r = $("reply");
+  const wa = msg => { const n = (STORY.whatsappNumber || "").replace(/\D/g, ""), q = encodeURIComponent(msg); return n ? `https://wa.me/${n}?text=${q}` : `https://api.whatsapp.com/send?text=${q}`; };
+  const show = (t, w) => { r.innerHTML = `<div>${esc(t)}</div><a class="glow" href="${wa(w)}" target="_blank" rel="noopener noreferrer">Send my answer to my Sankiiii❤️</a>`; r.classList.add("on"); r.focus(); };
+  yes.onclick = () => { show(STORY.yesMsg, STORY.yesWhatsAppText); hearts(); };
+  const emo = ["😒", "😑", "🤨", "🫩", "😟", "😤", "🫪"], lines = ["I’m here 🙂", "I said I’m here 😌", "Maybe try saying Yes then 🤭", "I said click Yes 😒"];
+  const hint = el("p", "hand", ""); hint.setAttribute("aria-live", "polite"); hint.style.cssText = "width:100%;text-align:center;margin:.4rem 0 0"; bt.appendChild(hint);
+  think.style.transition = "transform .45s"; let n = 0, dx = 0, dy = 0;
+  const hop = () => {
+    const q = think.getBoundingClientRect(), bl = q.left - dx, bt0 = q.top - dy, vw = innerWidth, vh = innerHeight - 70;
+    dx = 12 + Math.random() * Math.max(0, vw - q.width - 24) - bl; dy = 12 + Math.random() * Math.max(0, vh - q.height - 24) - bt0;
+    think.classList.add("hop"); think.style.transform = `translate(${dx}px,${dy}px)`;
+  };
+  think.onclick = () => {
+    n++;
+    if (n <= 4) { think.textContent = lines[n - 1]; hop(); }
+    else if (n <= 4 + emo.length) { think.textContent = "I said click Yes " + emo[n - 5]; hop(); }
+    else { think.style.transform = "none"; think.textContent = "Yayy, It’s a Yes ❤️"; hint.textContent = ""; show("You don’t have any other options: It’s a Yes 😌", STORY.yesWhatsAppText); hearts(); }
+  };
+  c.firstChild.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+};
+function hearts() {
+  if (reduce) return;
+  for (let i = 0; i < 36; i++) setTimeout(() => {
+    const h = el("span", "heart", ["❤", "💗", "💖", "🤍"][i % 4]);
+    h.style.left = Math.random() * 100 + "vw"; h.style.fontSize = (1 + Math.random() * 2) + "rem";
+    h.style.setProperty("--t", (4 + Math.random() * 4) + "s"); h.style.setProperty("--rot", (Math.random() * 60 - 30) + "deg");
+    document.body.appendChild(h); setTimeout(() => h.remove(), 8500);
+  }, i * 130);
+}
+
+addEventListener("scroll", () => { const e = document.documentElement, mx = e.scrollHeight - e.clientHeight; if (mx > 0) $("pbar").style.width = Math.min(100, e.scrollTop / mx * 100) + "%"; }, { passive: true });
+
+/* starry sky */
+(function () {
+  const cv = $("sky"), ctx = cv.getContext("2d"); let W, H, S = [];
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * d; H = cv.height = innerHeight * d; S = Array.from({ length: innerWidth < 700 ? 70 : 130 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: (Math.random() * 1.4 + .3) * d, p: Math.random() * 6.28, s: Math.random() * .02 + .005, v: Math.random() * .15 + .03, g: Math.random() < .25 })); };
+  size(); addEventListener("resize", size);
+  (function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (const s of S) { s.p += s.s; s.y -= s.v; if (s.y < -5) { s.y = H + 5; s.x = Math.random() * W; }
+      ctx.globalAlpha = .35 + .65 * Math.abs(Math.sin(s.p)); ctx.fillStyle = s.g ? "#e0b0b3" : "#f6ecdc";
+      ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = s.r * 4; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill(); }
+    if (!reduce) requestAnimationFrame(draw);
+  })();
+})();
+</script>
+</body>
+</html>
