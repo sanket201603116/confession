@@ -120,6 +120,7 @@ dialog h3{font-weight:400;font-size:1.9rem;margin:.1rem 0 .6rem}dialog time{colo
 .reply .glow{margin-top:1.2rem;font-style:normal;text-decoration:none;display:inline-block}
 .glow.hop,.glow.hop:hover{position:relative;z-index:30;background:linear-gradient(135deg,#f3d4d1,#d9a47c)!important;color:#1a1020;font-weight:600;border-color:#fff3e6;box-shadow:0 6px 22px rgba(0,0,0,.65),0 0 0 3px rgba(5,6,15,.9)}
 .note p{white-space:pre-line}.letter p{white-space:pre-line}
+#ev,#ow,#wl{align-items:start}.env{display:block;width:100%;max-width:20rem;margin:0 auto}.env .body{width:100%;height:9rem;flex:none}.env .lbl{min-height:3.2rem}
 </style>
 </head>
 <body>
@@ -131,9 +132,36 @@ dialog h3{font-weight:400;font-size:1.9rem;margin:.1rem 0 .6rem}dialog time{colo
 <script>
 /* ===== EDIT YOUR STORY HERE ===== */
 const STORY = {
+  dialogue: [
+    "Sanket: “I was roaming through Germany and Belgium, and the only thing on my mind was showing it all to you.”",
+    "Akanksha: “Is that what you were doing?”\nSanket: “Every street, every sunset. I kept turning to show you, and you weren’t there.”",
+    "Akanksha: “So what do you want to talk about?”\nSanket: “You.”",
+    "Akanksha: “Why me?”\nSanket: “Because everywhere else, I was only passing through. You’re the first person who made me want to stay.”",
+    "Sanket: “You made me kinder than I knew how to be. I found patience, forgiveness, even pity, because of you.”",
+    "Sanket: “I’m your first, and you’re mine. I want to be your last.”\nAkanksha: “Last?”\nSanket: “Last. Forever.”"
+  ],
+  insideOut: [
+    "Outside me\nBe with me if you want to. If you don’t, it’s your choice. I won’t force you to stay.",
+    "Inside me\nBe my home, my comfort, my peace. Don’t leave me halfway, and don’t become another battle I have to fight. I’ve been strong for years, but when I get stuck on something, I feel like giving up on everything. This time, I just want to be loved, and to feel safe enough that I never have to go through that again.\n\nI know that being someone’s home is a responsibility, and we’re going to build a life together. So I promise to carry my share: to tell you when I’m struggling instead of going silent, to take care of myself, and to take care of you.",
+    "Outside me says it’s your choice. Inside me is a lot more attached, and a little dramatic.\n\nTalking to other guys, unless it’s your brother or your dad: a big nahhh.\nSending a heart emoji to anyone else: I’m gonna kill you. A very big nahhh.\nEvery heart, kiss and love emoji on your phone is reserved for me from now on. ❤️😘\n\nYes, I know. It’s only because I’m scared of losing you."
+  ],
+  afterYes: "Still crushing on you, even though you’re already mine.",
+  storyQ: [
+    "Him: “Will you marry me?”\nHer: “No.”",
+    "He laughed.\n“Okay…”",
+    "Him: “Will you grow old with me?”\nShe smiled.\n“Try again.”",
+    "He pretended to think.\nHim: “Will you laugh at my bad jokes for the rest of your life?”\nShe shook her head.\n“Closer.”",
+    "He stepped toward her.\nHim: “Will you let me be the person you call when life gets heavy…”\n“…and the first one you look for when something good happens?”",
+    "She looked at him for a long moment. Then smiled.\nHer: “That’s the question I’ve been waiting for.”\n“Yes.”",
+    "Sometimes love isn’t asking someone to marry you. It’s asking if you can be their home… for the rest of your life."
+  ],
+  thanks: [
+    "Today is the last day of November, and I just want to thank you for coming into my life, for loving me so much, for making me feel special, and for being my favourite person.",
+    "30 November 2026"
+  ],
   wishList: [
     { label: "First on my wish list", msg: "Sitting with you on the kitchen counter, just talking.\n\nतुझ्यासोबत किचनच्या ओट्यावर बसून गप्पा मारणं" },
-    { label: "Be clingy with me", msg: "Be clingy with me. I want you close. Text me when you miss me, even if it’s every five minutes. Call me just to breathe on the line. Send me the selfies you almost delete. Tell me about your day, the little things, the nothing things. I want to know it all. Let me feel you in the quiet moments too. I don’t get tired of you. I love the way you stay close." },
+    { label: "Be clingy with me", msg: "Be clingy with me. I don’t want space. I want you. Text me when you miss me, even if it’s every five minutes. Call me just to breathe on the line. Send me the selfies you almost delete. Tell me about your day, the little things, the nothing things. I want to know it all. Let me feel you in the quiet moments too. I don’t get tired of you. I love the way you stay close." },
     { label: "Real sleep", msg: "I want to sleep with you.\n\nNot in the way people usually mean. I mean real sleep.\nUnder the same blanket. In the same bed.\nMy head on your chest, your arm around me.\nThe room a little cold, so we have to stay close.\nNo words. Just quiet breathing, and the kind of peace that only comes when you’re near." }
   ],
   aboutMe: [
@@ -141,8 +169,14 @@ const STORY = {
     "You once told me otherwise: “Ofcourse I mean you are handsome.” I’m still smiling about that.",
     "They say swans only ever love one swan. If that swan dies, they never take another. They stay lonely, and some even die of a broken heart. That’s why swans are the animal symbol of love.",
     "I’d like to be loyal like that.",
+    "For me, cheating is when my behaviour changes depending on whether you’re there or not. That will never, ever happen.",
+    "Trust, honesty and respect matter a lot to me. I’d love for us to talk openly about what each of us needs, because boundaries go both ways, and I’m listening for yours too.",
     "I’ll be honest: I get jealous, and it isn’t quiet inside me. When you’re talking to someone else and I’m nothing to you yet, I stare and pray it goes nowhere. And that short top you wore? I couldn’t decide whether to stare or to be jealous of every other pair of eyes that got to look. You looked so beautiful that my heart got fierce about it. I want to be the one standing closest to you, every single time.",
-    "That’s my jealousy, and it’s mine to carry, not yours to fix. You wear whatever makes you happy. I’ll just be the guy looking at you like he can’t believe you’re his."
+    "I told you how it feels: I never had this feeling about anyone else. But with you, even one second of someone seeing a little too much of you gets under my skin, and I can’t fully explain why. It isn’t distrust. It’s that you’re the one thing I can’t stand sharing.",
+    "You told me you don’t mind crop tops, but you’d skip them if I didn’t like it. That might be the most loving thing anyone has ever said to me. So here’s my promise: this jealousy stays mine to carry, I’ll never use it to tell you who to be, and I’ll spend every day making sure you never regret offering.",
+    "If I could, I wouldn’t even let anyone see your nails. That’s how jealous this heart is. I know I can’t, and I would never cage you, but that is how fiercely I love you.",
+    "A loyal man overthinks about you. He gets sensitive about you. He gets protective, even a little possessive, over you. Those aren’t flaws. Those are the signs of a man who is truly yours.",
+    "I would do the same for you. I’ll be loyal, I’ll overthink about you, I’ll be protective over you, and I’ll hold myself to every standard I hold you to. So I expect the same from you."
   ],
   noReason: [
     "I couldn’t tell why, and that’s when I knew you were the one.",
@@ -172,20 +206,21 @@ const STORY = {
   ],
   meet: {
     photo: "", // e.g. "photos/we-met.jpg" or a full image URL
-    date: "Monday, 28 September 2026",
-    place: "Coffee and More, near the Phase 2 food court",
+    date: "Friday, 25 September 2026",
+    place: "[Where we first met]",
     chat: [
       { from: "her", text: "Mi aliye", time: "28 Sep, 5:01 PM" },
       { from: "her", text: "Yes I feel it’s possible", time: "28 Sep, night" }
     ],
     firstImpression: "[What you thought when you first saw her]",
-    happened: "We’d planned to meet at 5. At 5:01 you wrote “Mi aliye” — I’m here — and a few minutes later we were standing right across from each other. That night we had our first long, honest talk, and you told me “Yes I feel it’s possible.”",
+    happened: "Two days later your first message arrived: “Hey Hii, Akanksha here.” On Monday 28 September we had our first coffee at Coffee and More. At 5:01 you wrote “Mi aliye” — I’m here — and a few minutes later we were standing right across from each other. That night you told me “Yes I feel it’s possible.”",
     noticed: "[The first thing I noticed about you]",
     why: "That night you told me “Yes I feel it’s possible,” and I haven’t stopped smiling since.",
     caption: "I didn’t know it then, but this was the beginning of something special."
   },
   meetDates: [
-    { date: "Mon, 28 Sep", note: "Coffee and More, 5 PM. The first time, and I’ve been grateful ever since. I got you a cold coffee." },
+    { date: "Fri, 25 Sep", note: "The first time we met face to face, two days before your first message." },
+    { date: "Mon, 28 Sep", note: "Coffee and More, 5 PM. Our first coffee together, and I’ve been grateful ever since. I got you a cold coffee." },
     { date: "Wed, 30 Sep", note: "Coffee and More again. You paid the bill and told me you wanted to meet once from your side. I got you a cold coffee." },
     { date: "Mon, 5 Oct", note: "A morning at Coffee and More, then McDonald’s, and a walk near TechM Phase 2. I got you a cold coffee." },
     { date: "Wed, 7 Oct", note: "We met this day too. I got you a cold coffee." },
@@ -203,6 +238,7 @@ const STORY = {
     { date: "Mon, 30 Nov", note: "I came straight to you after 24 hours of travel and my exam. You were so touchy, and I loved it. We both wanted more time, but I had nothing left after no sleep. I’m already planning the next one." }
   ],
   memories: [
+    { date: "25 Sep 2026", title: "The first time we met", photo: "", text: "Two days before your first message, we met face to face for the first time. I didn’t know yet how much that day would matter.", caption: "" },
     { date: "27 Sep 2026", title: "Hey Hii, Akanksha here", photo: "", chat: [{ from: "her", text: "Hey Hii, Akanksha here", time: "27 Sep" }], text: "Your very first message to me, with your number. I asked about office days, and you said you had three days left of twelve. I was already trying to find a time to see you.", caption: "Our first hello." },
     { date: "28 Sep 2026", title: "“Yes, I feel it’s possible”", photo: "", chat: [{ from: "her", text: "Yes I feel it’s possible", time: "28 Sep" }], text: "That night I asked you straight out if this could be something. You gave me hint after hint, then said it plainly. You told me it was your first time and your hands were shaking while you typed.", caption: "Flattered is an understatement." },
     { date: "30 Sep 2026", title: "Your turn to meet me", photo: "", text: "You paid the bill, and told me you’d come to meet me from your side. You said you needed honesty, care and understanding. I told you that was my default.", caption: "I wanted to be exactly that." },
@@ -302,7 +338,7 @@ const STORY = {
     { caption: "A memory waiting to happen", photo: "" }
   ],
   letter: [
-    "It started with a message on 27 September: “Hey Hii, Akanksha here.”",
+    "We met on 25 September. Two days later your message arrived: “Hey Hii, Akanksha here.”",
     "I’ve been trying to find the right words to tell you something for a while now.",
     "Every time I try, I feel like I end up saying less than I actually mean.",
     "So I decided to create something that holds a little piece of every moment that brought me here.",
@@ -320,6 +356,7 @@ const STORY = {
     "I love you.",
     "You said you’d wait for me to say it first. I’m done making you wait.",
     "And if you’re willing to give me a chance, I’d love to make this story something more than just a collection of memories.",
+    "We’re each other’s first. I want to be your last.",
     "So, my 11:11 wish..."
   ],
   question: "Would you like to be my girl?",
@@ -358,6 +395,10 @@ const STORY = {
 <section id="wish"><div class="wrap rv" id="wishBox"></div></section>
 <section id="noreason"><div class="letter" id="nr"></div></section>
 <section id="letter"><div class="letter" id="lett"></div></section>
+<section id="dialoguesec"><div class="letter" id="dg"></div></section>
+<section id="insideout"><div class="letter" id="io"></div></section>
+<section id="storyq"><div class="letter" id="sq"></div></section>
+<section id="thanks"><div class="letter" id="th"></div></section>
 <section id="final"><div class="fin">
 <div id="pre"><p class="sub">You’ve reached the end of the memories.</p><button class="glow" id="last">There’s one last thing...</button></div>
 <div class="conf" id="conf" aria-live="polite"></div><div class="reply" id="reply" role="status" tabindex="-1"></div>
@@ -447,6 +488,7 @@ function envs(list, target) {
 envs(STORY.envelopes, "ev"); envs(STORY.openWhen, "ow"); envs(STORY.wishList, "wl");
 function paras(t, head, arr) { if (head) $(t).appendChild(el("h2", "rv", esc(head))); arr.forEach(x => $(t).appendChild(el("p", "", esc(x)))); }
 paras("ab", "A little about me", STORY.aboutMe); paras("nr", "", STORY.noReason);
+paras("dg", "A conversation I keep having in my head", STORY.dialogue); paras("io", "Outside me, inside me", STORY.insideOut); paras("sq", "A story I love", STORY.storyQ); paras("th", "Thank you", STORY.thanks);
 
 /* audio player (soundtrack + voice note) */
 function player(box, c) {
@@ -513,7 +555,7 @@ $("last").onclick = () => {
   bt.append(yes, think); c.appendChild(bt);
   const r = $("reply");
   const wa = msg => { const n = (STORY.whatsappNumber || "").replace(/\D/g, ""), q = encodeURIComponent(msg); return n ? `https://wa.me/${n}?text=${q}` : `https://api.whatsapp.com/send?text=${q}`; };
-  const show = (t, w) => { r.innerHTML = `<div>${esc(t)}</div><a class="glow" href="${wa(w)}" target="_blank" rel="noopener noreferrer">Send my answer to my Sankiiii❤️</a>`; r.classList.add("on"); r.focus(); };
+  const show = (t, w) => { r.innerHTML = `<div>${esc(t)}</div>${w === STORY.yesWhatsAppText ? `<p class="hand">${esc(STORY.afterYes)}</p>` : ""}<a class="glow" href="${wa(w)}" target="_blank" rel="noopener noreferrer">Send my answer to my Sankiiii❤️</a>`; r.classList.add("on"); r.focus(); };
   yes.onclick = () => { show(STORY.yesMsg, STORY.yesWhatsAppText); hearts(); };
   const emo = ["😒", "😑", "🤨", "🫩", "😟", "😤", "🫪"], lines = ["I’m here 🙂", "I said I’m here 😌", "Maybe try saying Yes then 🤭", "I said click Yes 😒"];
   const hint = el("p", "hand", ""); hint.setAttribute("aria-live", "polite"); hint.style.cssText = "width:100%;text-align:center;margin:.4rem 0 0"; bt.appendChild(hint);
