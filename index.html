@@ -85,6 +85,26 @@ body{padding-bottom:3.6rem}
 .letter{max-width:38rem;text-align:left}
 .letter p{margin:0 0 1.6rem;font-size:clamp(1.3rem,3.4vw,1.7rem);opacity:.12;filter:blur(3px);transition:opacity 1.6s,filter 1.6s}
 .letter p.in{opacity:1;filter:none}
+
+/* her wish gate */
+.gate input{font:inherit;font-size:1.2rem;color:var(--cream);background:rgba(255,255,255,.06);border:1px solid var(--rose);border-radius:999px;padding:.7rem 1.3rem;width:min(100%,22rem);outline:none}
+.gate input:focus{box-shadow:0 0 18px rgba(224,176,179,.4)}
+.gate .row{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin:1rem 0}
+.gate .err{color:var(--gold);font-style:italic;min-height:1.6rem;margin:.4rem 0}
+.gate .tabs{display:flex;gap:.6rem;justify-content:center;margin:1.2rem 0}
+.gate .tabs button{font:inherit;font-size:1rem;color:var(--cream);background:none;border:1px solid rgba(224,176,179,.4);border-radius:999px;padding:.3rem 1.1rem;cursor:pointer}
+.gate .tabs button[aria-pressed="true"]{background:rgba(224,176,179,.2);border-color:var(--rose)}
+.wishlist{list-style:none;padding:0;margin:1.4rem auto 0;max-width:34rem;text-align:left}
+.wishlist li{display:flex;gap:.8rem;align-items:flex-start;padding:.8rem 1rem;margin-bottom:.6rem;border:1px solid rgba(224,176,179,.25);border-radius:1rem;background:rgba(255,255,255,.04);cursor:pointer}
+.wishlist li .box{flex:none;width:1.4rem;height:1.4rem;margin-top:.25rem;border:2px solid var(--rose);border-radius:50%;display:grid;place-items:center;font-size:.9rem;line-height:1}
+.wishlist li.done{opacity:.6}
+.wishlist li.done .txt{text-decoration:line-through;text-decoration-thickness:2px}
+.wishlist li.done .box::after{content:"\2713"}
+.wishlist li .acts{margin-left:auto;display:flex;gap:.3rem;flex:none}
+.mini{font:inherit;font-size:.95rem;color:var(--cream);background:none;border:1px solid rgba(224,176,179,.4);border-radius:999px;padding:.1rem .7rem;cursor:pointer}
+.wishlist li .editin{flex:1;min-width:0;width:auto;padding:.4rem 1rem;font-size:1.05rem}
+.wishlist li:has(.editin){flex-wrap:wrap;gap:.5rem}
+.visits{margin-top:2.5rem;font-size:1rem;color:var(--dim);font-style:italic}
 /* final */
 .fin{max-width:38rem}
 .conf{display:none;text-align:left;margin-top:2rem}.conf.on{display:block}
@@ -450,6 +470,7 @@ const STORY = {
 <section id="postyes"><div class="wrap">
 <h2 class="rv">Wohooo, she said yesss! 🎉</h2>
 <p class="sub rv">30 November 2026. The day our story officially began, and it didn’t stop there.</p>
+<div class="letter" id="py" style="margin:0 auto 3rem"></div>
 <div class="tl" id="tl2"></div>
 </div></section>
 <section id="postmeets"><div class="wrap">
@@ -457,11 +478,25 @@ const STORY = {
 <div class="grid mt" id="mt2"></div>
 <div class="grid rem" id="rm2" style="margin-top:2rem"></div>
 </div></section>
+<section id="herwishes"><div class="wrap gate">
+<h2 class="rv">Your wish list for me</h2>
+<p class="sub rv">Tell me what you want me to do. Tap one once I’ve done it, and it gets crossed off.</p>
+<div id="gateLock">
+<div class="row"><input id="pass" type="password" placeholder="Secret word" autocomplete="off" aria-label="Secret word"><button class="glow" id="unlock">Open</button></div>
+</div>
+<div id="gateOpen" hidden>
+<div class="row"><input id="newWish" type="text" maxlength="300" placeholder="I wish you would..." aria-label="New wish"><button class="glow" id="addWish">Add</button></div>
+<div class="tabs"><button id="tabAll" aria-pressed="true">All</button><button id="tabTodo" aria-pressed="false">To do</button></div>
+<ul class="wishlist" id="wishList"></ul>
+</div>
+<div class="err" id="gateErr" role="status"></div>
+</div></section>
 <section id="vault"><div class="wrap">
 <h2 class="rv">There are a few doors left</h2>
 <p class="sub rv">Choose one. Don’t peek. Each opens only when you do.</p>
 <div class="doors" id="doors"></div>
 <p class="hand rv" style="margin-top:3rem">To be continued…</p>
+<p class="visits" id="visits"></p>
 </div></section>
 </main>
 
@@ -554,6 +589,25 @@ function paras(t, head, arr) { if (head) $(t).appendChild(el("h2", "rv", esc(hea
 paras("ab", "A little about me", STORY.aboutMe); paras("nr", "", STORY.noReason);
 paras("dg", "A conversation I keep having in my head", STORY.dialogue); paras("io", "Outside me, inside me", STORY.insideOut); paras("sq", "A story I love", STORY.storyQ); paras("th", "Thank you", STORY.thanks);
 
+/* after she said yes: a note + four rules */
+const POST_YES = [
+  ["p", "Now that you’re mine, there’s something I want you to know."],
+  ["p", "They say every guy is the same deep down, and you know I’m no different. In relationships, my habit has always been to pull away and keep my distance, and the fear of Mom, Dad and my brother only made me hold back more. But with you, I don’t want to keep my distance. I want to stay close."],
+  ["p", "But with you, it’s different. This relationship matters most to me, and in this one, what Mom, Dad or my brother think won’t matter to me. It’s just me and you, and I want this to last until the end of our lives."],
+  ["p", "And since we’re being honest with each other, here’s something I want you to read."],
+  ["h", "According to Relationship Psychology, there are four things that can deeply affect a man’s willingness to stay in a relationship."],
+  ["r", "Rule 1: Never lie to him."],
+  ["p", "A man may accept a painful truth, but deliberate dishonesty can destroy his trust. It doesn’t matter how big or small the lie is; it’s the decision to deceive him that changes everything. Sometimes, one lie is enough. He won’t argue, chase explanations, or look back. He’ll simply walk away, close that chapter, and treat you as though you never existed in his life."],
+  ["r", "Rule 2: Never stop believing in him."],
+  ["p", "Every man faces difficult moments when confidence fades and dreams seem distant. Be the person who believes in him when he struggles to believe in himself. Your support can mean more than you realise."],
+  ["r", "Rule 3: Never make him an option."],
+  ["p", "Don’t seek him only when you’re lonely or need something. Don’t keep him as a backup while waiting for someone better. If he makes you a priority, respect his feelings enough not to treat him as a convenience."],
+  ["r", "Rule 4: Never take his love for granted."],
+  ["p", "Appreciate his efforts, sacrifices, patience, and presence. Never mistake his love for an unlimited supply of second chances. Sometimes, a man walks away not because he stopped loving, but because he grew tired of feeling unappreciated."],
+  ["h", "Remember: A man can love deeply, forgive sincerely, and give wholeheartedly. But he can also walk away permanently when his trust, dignity, and self-respect are compromised. And I will too, and probably, you should too."]
+];
+POST_YES.forEach(([k, t]) => $("py").appendChild(el("p", k === "p" ? "" : "hand", esc(t))));
+
 /* audio player (soundtrack + voice note) */
 function player(box, c) {
   box.innerHTML = `<div class="disc" aria-hidden="true"></div><h3 style="font-weight:400;font-size:1.8rem;margin:0">${esc(c.title)}</h3>` + (c.artist ? `<div style="color:var(--rose);font-style:italic">${esc(c.artist)}</div>` : "") + `<p class="hand" style="margin:1rem 0">${esc(c.why)}</p>`;
@@ -601,6 +655,68 @@ $("mk").onclick = () => {
 
 /* letter */
 STORY.letter.forEach(t => $("lett").appendChild(el("p", "", esc(t))));
+
+/* visit counter + wish gate (needs the Netlify function in /netlify/functions/api.mjs) */
+(function () {
+  const api = (path, opt) => fetch("/api/" + path, opt).then(r => r.json().then(d => ({ ok: r.ok, status: r.status, d })));
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  let counted = false; try { counted = sessionStorage.getItem("visited") === "1"; } catch (e) {}
+  api("visit", { method: counted ? "GET" : "POST" }).then(r => {
+    if (r.ok && r.d.visits != null) { $("visits").textContent = "You and I have opened this page " + r.d.visits + (r.d.visits === 1 ? " time" : " times") + " 🤍"; try { sessionStorage.setItem("visited", "1"); } catch (e) {} }
+  }).catch(() => {});
+
+  let pass = store.get("wishpass") || "", wishes = [], filter = "all";
+  const err = t => { $("gateErr").textContent = t || ""; };
+  const hdr = () => ({ "content-type": "application/json", "x-passcode": pass });
+  const post = (route, body) => api("wishes/" + route, { method: "POST", headers: hdr(), body: JSON.stringify(body) })
+    .then(r => { if (r.ok) { wishes = r.d.wishes; err(""); render(); } else err(r.d.error || "Something went wrong."); })
+    .catch(() => err("Couldn’t reach the server."));
+  let editing = null, confirming = null;
+  function render() {
+    const ul = $("wishList"); ul.innerHTML = "";
+    const list = wishes.filter(w => filter === "all" || !w.done);
+    if (!list.length) { const e = el("li", "", "<span class=\"txt\">" + (filter === "all" ? "Nothing here yet. Add the first wish." : "All done. Nothing left to do 🤍") + "</span>"); e.style.cursor = "default"; ul.appendChild(e); }
+    list.forEach(w => {
+      const li = el("li", w.done ? "done" : "");
+      if (editing === w.id) {
+        li.style.cursor = "default";
+        const inp = el("input", "editin"); inp.type = "text"; inp.maxLength = 300; inp.value = w.text; inp.setAttribute("aria-label", "Edit wish");
+        const save = el("button", "mini", "Save"), cancel = el("button", "mini", "Cancel");
+        const doSave = () => { const t = inp.value.trim(); if (!t) return; editing = null; post("edit", { id: w.id, text: t }); };
+        save.onclick = doSave; cancel.onclick = () => { editing = null; render(); };
+        inp.onkeydown = e => { if (e.key === "Enter") doSave(); if (e.key === "Escape") cancel.click(); };
+        li.append(inp, save, cancel); ul.appendChild(li); setTimeout(() => inp.focus(), 0); return;
+      }
+      li.appendChild(el("span", "box")); li.firstChild.setAttribute("aria-hidden", "true");
+      li.appendChild(el("span", "txt", esc(w.text)));
+      li.tabIndex = 0; li.setAttribute("role", "checkbox"); li.setAttribute("aria-checked", String(w.done));
+      const go = () => post("toggle", { id: w.id });
+      li.onclick = go; li.onkeydown = e => { if (e.target === li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); go(); } };
+      const act = el("span", "acts");
+      const ed = el("button", "mini", "✎"); ed.title = "Edit"; ed.setAttribute("aria-label", "Edit wish");
+      ed.onclick = e => { e.stopPropagation(); editing = w.id; confirming = null; render(); };
+      const del = el("button", "mini", confirming === w.id ? "Delete?" : "✕"); del.title = "Delete"; del.setAttribute("aria-label", "Delete wish");
+      del.onclick = e => { e.stopPropagation(); if (confirming === w.id) { confirming = null; post("delete", { id: w.id }); } else { confirming = w.id; render(); } };
+      act.append(ed, del); li.appendChild(act); ul.appendChild(li);
+    });
+  }
+  function open() {
+    return api("wishes", { headers: hdr() }).then(r => {
+      if (r.ok) { wishes = r.d.wishes; store.set("wishpass", pass); $("gateLock").hidden = true; $("gateOpen").hidden = false; err(""); render(); }
+      else { store.set("wishpass", ""); err(r.status === 401 ? "That’s not the secret word." : (r.d.error || "Something went wrong.")); }
+    }).catch(() => err("Couldn’t reach the server. This works once the page is live on Netlify."));
+  }
+  $("unlock").onclick = () => { pass = $("pass").value; open(); };
+  $("pass").onkeydown = e => { if (e.key === "Enter") $("unlock").click(); };
+  $("addWish").onclick = () => {
+    const text = $("newWish").value.trim(); if (!text) return;
+    api("wishes", { method: "POST", headers: hdr(), body: JSON.stringify({ text }) }).then(r => { if (r.ok) { wishes = r.d.wishes; $("newWish").value = ""; render(); } else err(r.d.error); }).catch(() => err("Couldn’t reach the server."));
+  };
+  $("newWish").onkeydown = e => { if (e.key === "Enter") $("addWish").click(); };
+  const tab = f => { filter = f; $("tabAll").setAttribute("aria-pressed", String(f === "all")); $("tabTodo").setAttribute("aria-pressed", String(f === "todo")); render(); };
+  $("tabAll").onclick = () => tab("all"); $("tabTodo").onclick = () => tab("todo");
+  if (pass) open();
+})();
 
 /* reveal on scroll */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .35 });
